@@ -5,7 +5,7 @@
  */
 
 // Troque pela mesma chave usada em ADMIN_KEY no entrada.html
-const ADMIN_KEY = 'iape2026';
+const ADMIN_KEY = 'murilomuriloso';
 // Limite de inscrições (0 = sem limite)
 const MAX_INSCRITOS = 0;
 
