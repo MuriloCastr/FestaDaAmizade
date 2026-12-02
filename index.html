@@ -59,6 +59,8 @@ input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px #f4c76b2e}
 input.bad{border-color:#ff6b7f;animation:shake .4s}.opts.bad{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts.two{grid-template-columns:repeat(2,1fr)}.opt.wide{grid-column:1/-1}
+.tf{margin-top:2px}.tf .note2{margin:16px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:#d8ccb4;font-size:14px}
 .opt{border:1px solid #ffffff26;background:#0d0808;color:var(--ivory);border-radius:12px;padding:14px 8px;font:700 15px 'DM Sans';cursor:pointer;transition:.25s;text-align:center}
 .opt span{display:block;font:400 12px 'DM Sans';color:#a8997c;margin-top:2px}
 .opt:hover{border-color:var(--gold2)}
@@ -101,7 +103,7 @@ input.bad{border-color:#ff6b7f;animation:shake .4s}.opts.bad{animation:shake .4s
 .ai b{font:700 16px Cinzel;color:var(--gold)}.ai p{margin:8px 0 0;color:#e3d6bb}.ai p+p{color:#bfae8d;font-size:14px}
 .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .note{color:#bfae8d;font-size:13px;margin-top:18px}
-@media(max-width:700px){.card{padding:24px 18px}.opts{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.tl{border-radius:16px 16px 0 0}.tr{border-radius:0 0 16px 16px;border-left:0;border-top:3px dotted #b8862b}.tr::before{left:-14px;top:-14px;bottom:auto}.tr::after{left:auto;right:-14px;top:-14px;bottom:auto}}
+@media(max-width:700px){.card{padding:24px 18px}.opts,.opts.two{grid-template-columns:1fr}.ticket{grid-template-columns:1fr}.tl{border-radius:16px 16px 0 0}.tr{border-radius:0 0 16px 16px;border-left:0;border-top:3px dotted #b8862b}.tr::before{left:-14px;top:-14px;bottom:auto}.tr::after{left:auto;right:-14px;top:-14px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -138,11 +140,39 @@ input.bad{border-color:#ff6b7f;animation:shake .4s}.opts.bad{animation:shake .4s
     </div>
 
     <div class="step" data-s="2">
-      <label for="pers">Qual personagem você vai ser?</label>
-      <input type="text" id="pers" placeholder="Ex.: Mulher-Maravilha, Jack Sparrow, Elsa">
-      <label for="univ">De onde ele(a) vem?</label>
-      <input type="text" id="univ" placeholder="Filme, série, livro, anime ou jogo">
-      <div class="chips"><button type="button" class="chip">Cinema</button><button type="button" class="chip">Super-heróis</button><button type="button" class="chip">Disney</button><button type="button" class="chip">Anime</button><button type="button" class="chip">Séries</button><button type="button" class="chip">Games</button><button type="button" class="chip">Livros</button></div>
+      <label>Como você vai à festa?</label>
+      <div class="opts two" id="tipos">
+        <button type="button" class="opt sel" data-t="Personagem">Personagem<span>Filme, série, anime, game...</span></button>
+        <button type="button" class="opt" data-t="Gala">Roupa de gala<span>Smoking, vestido longo, black tie</span></button>
+        <button type="button" class="opt" data-t="Celebridade">Celebridade<span>Vou de alguém famoso(a)</span></button>
+        <button type="button" class="opt wide" data-t="Sem fantasia">Não vou fantasiado, sou chato e betinha<span>Sem fantasia, mas com muita pose</span></button>
+      </div>
+
+      <div class="tf" id="f-Personagem">
+        <label for="pers">Qual personagem você vai ser?</label>
+        <input type="text" id="pers" placeholder="Ex.: Mulher-Maravilha, Jack Sparrow, Elsa">
+        <label for="univ">De onde ele(a) vem?</label>
+        <input type="text" id="univ" placeholder="Filme, série, livro, anime ou jogo">
+        <div class="chips"><button type="button" class="chip">Cinema</button><button type="button" class="chip">Super-heróis</button><button type="button" class="chip">Disney</button><button type="button" class="chip">Anime</button><button type="button" class="chip">Séries</button><button type="button" class="chip">Games</button><button type="button" class="chip">Livros</button></div>
+      </div>
+
+      <div class="tf" id="f-Gala" hidden>
+        <label for="gala">Descreva o seu look <small style="color:#8f8268">(opcional)</small></label>
+        <input type="text" id="gala" placeholder="Ex.: smoking preto, vestido vermelho longo">
+        <p class="note2">O tapete vermelho foi feito para você. Seu look será anunciado com toda a pompa na entrada.</p>
+      </div>
+
+      <div class="tf" id="f-Celebridade" hidden>
+        <label for="cel">Qual celebridade você vai ser?</label>
+        <input type="text" id="cel" placeholder="Ex.: Beyoncé, Ronaldo, Silvio Santos">
+        <label for="celf">Conhecido(a) por <small style="color:#8f8268">(opcional)</small></label>
+        <input type="text" id="celf" placeholder="Ex.: cantora, jogador de futebol, apresentador">
+      </div>
+
+      <div class="tf" id="f-Sem fantasia" hidden>
+        <p class="note2">Tudo bem! Todo grande evento precisa de quem prefira assistir ao show. Você entra no tapete vermelho do mesmo jeito, só que sem fantasia e com muita pose.</p>
+      </div>
+
       <div class="err" id="e2"></div>
       <div class="row"><button class="btn ghost" data-prev>Voltar</button><button class="btn" data-next>Continuar</button></div>
     </div>
@@ -156,14 +186,14 @@ input.bad{border-color:#ff6b7f;animation:shake .4s}.opts.bad{animation:shake .4s
     </div>
   </section>
 
-  <section id="making"><div class="reel"></div><h2>Imprimindo seu passe dourado</h2><p class="sub" id="makingMsg">Estamos pesquisando tudo sobre o seu personagem...</p></section>
+  <section id="making"><div class="reel"></div><h2>Imprimindo seu passe dourado</h2><p class="sub" id="makingMsg">Estamos pesquisando tudo sobre a sua noite...</p></section>
 
   <section id="ticketBox">
     <h2>Seu passe está pronto!</h2>
     <p class="sub" id="tmsg"></p>
     <div class="ticket">
       <div class="tl"><small>FESTA DA AMIZADE · IAPE</small><h3>THE GOLDEN NIGHT</h3><div class="nm" id="tNome"></div>
-        <dl><div><dt>Personagem</dt><dd id="tPers"></dd></div><div><dt>Universo</dt><dd id="tUniv"></dd></div><div><dt>Vínculo</dt><dd id="tVinc"></dd></div><div><dt>Quando</dt><dd>03/12 às 19h</dd></div></dl></div>
+        <dl><div><dt id="tL1">Personagem</dt><dd id="tPers"></dd></div><div><dt id="tL2">Universo</dt><dd id="tUniv"></dd></div><div><dt>Vínculo</dt><dd id="tVinc"></dd></div><div><dt>Quando</dt><dd>03/12 às 19h</dd></div></dl></div>
       <div class="tr"><div id="qr"></div><code id="tCod"></code><small>Apresente este QR code na entrada</small></div>
     </div>
     <div class="ai" id="aiBox" hidden><b id="aiT"></b><p id="aiB"></p><p id="aiC"></p></div>
@@ -186,7 +216,7 @@ function refDemo(p,u){const b=[`${p} acaba de pisar no tapete vermelho e a plate
 async function register(d){
   if(API_URL)return jsonp({action:'register',...d});
   const db=demo.get(),token=Math.random().toString(36).slice(2,14).toUpperCase(),r=refDemo(d.personagem,d.universo);
-  db[token]={nome:d.nome,vinculo:d.vinculo,personagem:d.personagem,universo:d.universo,...r,used:false};demo.set(db);
+  db[token]={tipo:d.tipo,nome:d.nome,vinculo:d.vinculo,personagem:d.personagem,universo:d.universo,...r,used:false};demo.set(db);
   return{ok:true,token,...d,...r};
 }
 
@@ -203,19 +233,28 @@ addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',
 $('#go').onclick=()=>{$('#hero').classList.add('leave');setTimeout(()=>{$('#hero').hidden=true;$('#formCard').hidden=false;scrollTo({top:0,behavior:'smooth'});$('#nome').focus({preventScroll:true})},650)};
 
 // ===== formulário =====
-let step=1;const f={};
+const LAB={Personagem:['Personagem','Universo'],Gala:['Look','Estilo'],Celebridade:['Celebridade','Conhecido(a) por'],'Sem fantasia':['Fantasia','Estilo']};
+const labs=t=>LAB[t]||LAB.Personagem;
+let step=1;const f={tipo:'Personagem'};
 function setStep(n){step=n;$$('.step').forEach(s=>s.classList.toggle('show',+s.dataset.s===n));$$('.prog em').forEach((e,i)=>e.classList.toggle('on',i<n));$$('.prog i').forEach((e,i)=>e.classList.toggle('on',i<n-1));if(n===3)summary()}
 function bad(id,msg,out){const el=$('#'+id);el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),500);$('#'+out).textContent=msg;if(el.focus&&el.tagName==='INPUT')el.focus();return false}
-$$('.opt').forEach(o=>o.onclick=()=>{$$('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');f.vinculo=o.dataset.v;$('#e1').textContent=''});
+$$('#opts .opt').forEach(o=>o.onclick=()=>{$$('#opts .opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');f.vinculo=o.dataset.v;$('#e1').textContent=''});
+$$('#tipos .opt').forEach(o=>o.onclick=()=>{$$('#tipos .opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');f.tipo=o.dataset.t;$$('.tf').forEach(x=>x.hidden=x.id!=='f-'+f.tipo);$('#e2').textContent=''});
 function v1(){const n=$('#nome').value.trim().replace(/\s+/g,' ');$('#e1').textContent='';
  if(n.split(' ').length<2)return bad('nome','Digite seu nome completo (nome e sobrenome).','e1');
  if(!f.vinculo)return bad('opts','Escolha se você é interno, externo ou funcionário.','e1');
  f.nome=n;return true}
-function v2(){const p=$('#pers').value.trim(),u=$('#univ').value.trim();$('#e2').textContent='';
- if(!p)return bad('pers','Diga qual personagem você vai ser.','e2');
- if(!u)return bad('univ','Informe de onde ele(a) vem.','e2');
- f.personagem=p;f.universo=u;return true}
-function summary(){$('#sum').innerHTML='';[['Nome',f.nome],['Vínculo',f.vinculo],['Personagem',f.personagem],['Universo',f.universo]].forEach(([a,b])=>{const d=document.createElement('div'),s=document.createElement('span'),x=document.createElement('b');s.textContent=a;x.textContent=b;d.append(s,x);$('#sum').append(d)})}
+function v2(){$('#e2').textContent='';
+ if(f.tipo==='Personagem'){const p=$('#pers').value.trim(),u=$('#univ').value.trim();
+  if(!p)return bad('pers','Diga qual personagem você vai ser.','e2');
+  if(!u)return bad('univ','Informe de onde ele(a) vem.','e2');
+  f.personagem=p;f.universo=u;return true}
+ if(f.tipo==='Celebridade'){const c=$('#cel').value.trim();
+  if(!c)return bad('cel','Diga qual celebridade você vai ser.','e2');
+  f.personagem=c;f.universo=$('#celf').value.trim();return true}
+ if(f.tipo==='Gala'){f.personagem='Roupa de gala';f.universo=$('#gala').value.trim()||'Elegância total';return true}
+ f.personagem='Sem fantasia';f.universo='Chato(a) e betinha';return true}
+function summary(){$('#sum').innerHTML='';[['Nome',f.nome],['Vínculo',f.vinculo],[labs(f.tipo)[0],f.personagem],[labs(f.tipo)[1],f.universo||'—']].forEach(([a,b])=>{const d=document.createElement('div'),s=document.createElement('span'),x=document.createElement('b');s.textContent=a;x.textContent=b;d.append(s,x);$('#sum').append(d)})}
 $$('[data-next]').forEach(b=>b.onclick=()=>{if(step===1&&v1())setStep(2);else if(step===2&&v2())setStep(3)});
 $$('[data-prev]').forEach(b=>b.onclick=()=>setStep(step-1));
 $$('.chip').forEach(c=>c.onclick=()=>{$('#univ').value=c.textContent;$('#univ').focus()});
@@ -225,11 +264,11 @@ $('#emit').onclick=async()=>{
   if(!$('#ok').checked){$('#e3').textContent='Marque a confirmação para continuar.';return}
   $('#e3').textContent='';$('#emit').disabled=true;
   $('#formCard').hidden=true;$('#making').style.display='block';scrollTo({top:0,behavior:'smooth'});
-  const msgs=['Estamos pesquisando tudo sobre o seu personagem...','Escrevendo uma recepção digna de tapete vermelho...','Folheando o ouro e imprimindo o seu passe...'];let mi=0;const mt=setInterval(()=>{$('#makingMsg').textContent=msgs[++mi%3]},2600);
+  const msgs=['Estamos pesquisando tudo sobre a sua noite...','Escrevendo uma recepção digna de tapete vermelho...','Folheando o ouro e imprimindo o seu passe...'];let mi=0;const mt=setInterval(()=>{$('#makingMsg').textContent=msgs[++mi%3]},2600);
   try{
-    const [r]=await Promise.all([register({nome:f.nome,vinculo:f.vinculo,personagem:f.personagem,universo:f.universo,hp:$('#hp').value}),new Promise(r=>setTimeout(r,2600))]);
+    const [r]=await Promise.all([register({nome:f.nome,vinculo:f.vinculo,tipo:f.tipo,personagem:f.personagem,universo:f.universo,hp:$('#hp').value}),new Promise(r=>setTimeout(r,2600))]);
     if(!r.ok)throw new Error(r.message||'Não foi possível concluir a inscrição.');
-    const t={token:r.token,nome:f.nome,vinculo:f.vinculo,personagem:f.personagem,universo:f.universo,boasvindas:r.boasvindas||'',curiosidade:r.curiosidade||''};
+    const t={token:r.token,tipo:f.tipo,nome:f.nome,vinculo:f.vinculo,personagem:f.personagem,universo:f.universo,boasvindas:r.boasvindas||'',curiosidade:r.curiosidade||''};
     localStorage.setItem('iape-ticket',JSON.stringify(t));showTicket(t);
   }catch(e){$('#making').style.display='none';$('#formCard').hidden=false;$('#emit').disabled=false;$('#e3').textContent=e.message}
   finally{clearInterval(mt)}
@@ -238,9 +277,9 @@ $('#emit').onclick=async()=>{
 // ===== ingresso de ouro =====
 let cur=null;
 function showTicket(t){cur=t;$('#hero').hidden=true;$('#making').style.display='none';$('#formCard').hidden=true;
-  $('#tNome').textContent=t.nome;$('#tPers').textContent=t.personagem;$('#tUniv').textContent=t.universo;$('#tVinc').textContent=t.vinculo;$('#tCod').textContent=t.token;
-  $('#tmsg').textContent=`${t.nome.split(' ')[0]}, o tapete vermelho já está pronto para ${t.personagem}.`;
-  if(t.boasvindas||t.curiosidade){$('#aiBox').hidden=false;$('#aiT').textContent=`Uma palavrinha sobre ${t.personagem}`;$('#aiB').textContent=t.boasvindas;$('#aiC').textContent=t.curiosidade?'Você sabia? '+t.curiosidade:''}
+  $('#tNome').textContent=t.nome;const tp=t.tipo||'Personagem',lb=labs(tp);$('#tL1').textContent=lb[0];$('#tL2').textContent=lb[1];$('#tPers').textContent=t.personagem;$('#tUniv').textContent=t.universo||'—';$('#tVinc').textContent=t.vinculo;$('#tCod').textContent=t.token;
+  const fn=t.nome.split(' ')[0];$('#tmsg').textContent=tp==='Gala'?`${fn}, o tapete vermelho está pronto para a sua elegância.`:tp==='Sem fantasia'?`${fn}, o tapete vermelho também é seu, mesmo sem fantasia.`:`${fn}, o tapete vermelho já está pronto para ${t.personagem}.`;
+  if(t.boasvindas||t.curiosidade){$('#aiBox').hidden=false;$('#aiT').textContent=(tp==='Personagem'||tp==='Celebridade')?`Uma palavrinha sobre ${t.personagem}`:'Uma palavrinha do locutor';$('#aiB').textContent=t.boasvindas;$('#aiC').textContent=t.curiosidade?'Você sabia? '+t.curiosidade:''}
   const q=$('#qr');q.innerHTML='';new QRCode(q,{text:t.token,width:210,height:210,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   $('#ticketBox').style.display='block';scrollTo({top:0,behavior:'smooth'});
   if(navigator.canShare)$('#share').hidden=false}
@@ -269,7 +308,7 @@ async function makePNG(t){
   x.globalAlpha=.8;x.font='700 22px Cinzel';ls('4px');x.fillText('FESTA DA AMIZADE · COLÉGIO IAPE',120,178);ls('0px');x.globalAlpha=1;
   let s=88;do{x.font=`900 ${s}px Cinzel`;s-=2}while(x.measureText('THE GOLDEN NIGHT').width>820&&s>40);x.fillText('THE GOLDEN NIGHT',120,268);
   const nm=lines(x,t.nome,820,'700 {s}px "DM Sans"',58,32);x.font=`700 ${nm.s}px "DM Sans"`;nm.l.forEach((l,i)=>x.fillText(l,120,348+i*nm.s*1.15));
-  const dl=[['Personagem',t.personagem,120,490],['Universo',t.universo,540,490],['Vínculo',t.vinculo,120,590],['Quando','03/12 às 19h',540,590]];
+  const lb=labs(t.tipo||'Personagem'),dl=[[lb[0],t.personagem,120,490],[lb[1],t.universo||'—',540,490],['Vínculo',t.vinculo,120,590],['Quando','03/12 às 19h',540,590]];
   dl.forEach(([a,b,px,py])=>{x.globalAlpha=.7;x.font='500 20px "DM Sans"';x.fillText(a,px,py);x.globalAlpha=1;const r=lines(x,b,400,'700 {s}px "DM Sans"',32,20);x.font=`700 ${r.s}px "DM Sans"`;x.fillText(r.l.join(' '),px,py+38)});
   // canhoto
   x.fillStyle='#fff3d6';x.beginPath();x.roundRect(1000,100,500,600,[0,32,32,0]);x.fill();
