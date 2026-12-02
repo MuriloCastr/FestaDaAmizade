@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0707">
+<title>Credenciamento · The Golden Night</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--gold:#f4c76b;--gold2:#b8862b;--ink:#0b0707;--line:#f4c76b33;--ivory:#fff3d6;--ok:#6fe3a6;--bad:#ff7088}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#5a1019,transparent 55%),var(--ink);color:var(--ivory);font:16px/1.5 'DM Sans',sans-serif;overflow-x:hidden}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+.wrap{max-width:1180px;margin:auto;padding:20px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.bar b{font:900 20px Cinzel;color:var(--gold);letter-spacing:.1em}
+.stats{display:flex;gap:10px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:6px 14px;background:#ffffff08;font-size:12px;color:#bfae8d}
+.stats strong{font:700 18px Cinzel;color:var(--gold);margin-right:6px}
+.grid{display:grid;grid-template-columns:420px 1fr;gap:22px;margin-top:18px}
+.panel{background:linear-gradient(160deg,#1d1315,#120b0c);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h1{font:700 26px Cinzel;color:var(--gold);margin:0 0 4px}
+.hint{color:#bfae8d;font-size:14px;margin:0 0 14px}
+#reader{border-radius:12px;overflow:hidden;background:#000;min-height:80px}
+.btn{width:100%;border:0;border-radius:10px;padding:15px;background:linear-gradient(180deg,#ffe29a,#e0a93f);color:#2a0509;font:700 15px 'DM Sans';cursor:pointer;margin-top:12px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.55}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.big{padding:19px;font-size:16px;margin-top:20px;position:relative;overflow:hidden}
+.btn.big::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff9,transparent);transform:skewX(-20deg);animation:sh 3s infinite}
+@keyframes sh{60%,100%{left:140%}}
+.man{display:flex;gap:8px;margin-top:14px}
+.man input{flex:1;min-width:0;padding:13px;border-radius:10px;border:1px solid #ffffff26;background:#0b0707;color:#fff;font:16px 'DM Sans'}
+.man input:focus,.m input:focus{outline:0;border-color:var(--gold)}
+.man .btn{width:auto;margin:0;padding:13px 18px}
+#st{font-size:13px;color:#bfae8d;margin:10px 0 0;min-height:20px}
+/* palco do resultado */
+.stage{position:relative;min-height:540px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(circle at 50% 120%,#7a1220,transparent 60%),#100909;display:grid;place-items:center;text-align:center;padding:30px;overflow:hidden}
+.beam{position:absolute;top:-20%;width:34%;height:150%;background:linear-gradient(180deg,#f4c76b30,transparent 75%);transform-origin:top center;filter:blur(8px);animation:sweep 7s ease-in-out infinite alternate}
+.beam.a{left:12%;--r:-18deg}.beam.b{right:12%;--r:18deg;animation-delay:-3s}
+@keyframes sweep{from{transform:rotate(var(--r))}to{transform:rotate(calc(var(--r) * -1))}}
+.view{position:relative;display:none;max-width:560px;animation:pop .6s cubic-bezier(.2,1.3,.4,1) both}
+.view.on{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(20px)}}
+.view h2{font:900 clamp(30px,4.4vw,48px)/1.1 Cinzel;margin:14px 0 10px;color:var(--gold)}
+.view p{color:#e3d6bb;font-size:18px;margin:6px 0}
+.pill{display:inline-block;padding:7px 16px;border-radius:40px;font:700 12px 'DM Sans';letter-spacing:.14em}
+.pill.w{background:#f4c76b22;color:var(--gold)}.pill.g{background:#1f5a44;color:#a9f0cf}.pill.r{background:#6b2335;color:#ffc3ce}
+.star{font-size:64px;color:var(--gold);animation:spin 6s linear infinite;text-shadow:0 0 40px #f4c76b88}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* verificando */
+.rings{width:150px;height:150px;margin:0 auto;position:relative}
+.rings i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--gold);opacity:0;animation:ring 1.3s ease-out infinite}
+.rings i:nth-child(2){animation-delay:.43s}.rings i:nth-child(3){animation-delay:.86s}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+.rings::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:var(--gold)}
+/* check animado */
+.svgc{width:150px;height:150px;filter:drop-shadow(0 0 30px #6fe3a688)}
+.svgc circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:320;stroke-dashoffset:320;animation:dr .8s .1s forwards}
+.svgc path{fill:none;stroke:var(--ok);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:dr .5s .8s forwards}
+.svgc.x circle,.svgc.x path{stroke:var(--bad)}.svgc.x{filter:drop-shadow(0 0 30px #ff708888);animation:shake .5s .6s}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.who{margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#ffffff08;animation:pop .7s 1.1s both}
+.who b{display:block;font:700 24px Cinzel;color:var(--gold)}
+.who span{color:#bfae8d;font-size:14px}
+/* modal prenda */
+.modal{position:fixed;inset:0;z-index:70;background:#000c;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.m{width:100%;max-width:520px;background:linear-gradient(160deg,#241518,#120b0c);border:1px solid var(--gold2);border-radius:20px;padding:28px;text-align:center;animation:pop .5s both;box-shadow:0 0 90px #f4c76b22}
+.m h3{font:900 26px Cinzel;color:var(--gold);margin:0 0 6px}
+.m input{width:100%;padding:14px;margin-top:10px;border-radius:10px;border:1px solid #ffffff26;background:#0b0707;color:#fff;font:16px 'DM Sans'}
+.slot{margin:18px 0 4px;min-height:150px;border-radius:14px;border:2px solid var(--gold2);background:#0b0707;display:grid;place-items:center;padding:18px;font:700 22px/1.3 'DM Sans';color:#fff;box-shadow:inset 0 0 40px #f4c76b14}
+.slot.flip{animation:flip .09s}
+@keyframes flip{from{opacity:.2;transform:translateY(-14px);filter:blur(3px)}}
+.slot.won{color:var(--gold);animation:won 1s;border-color:var(--gold);box-shadow:0 0 50px #f4c76b55,inset 0 0 40px #f4c76b22}
+@keyframes won{0%{transform:scale(.9)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+.m .row{display:flex;gap:10px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stage{min-height:420px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+  <div class="bar"><b>THE GOLDEN NIGHT · CREDENCIAMENTO</b>
+    <div class="stats"><div><strong id="sIn">0</strong>dentro</div><div><strong id="sTot">0</strong>inscritos</div><div><strong id="sWalk">0</strong>por prenda</div></div></div>
+
+  <div class="grid">
+    <section class="panel">
+      <h1>Portal de entrada</h1>
+      <p class="hint">Aponte o QR code do convite para a câmera. Cada passe vale uma única entrada.</p>
+      <div id="reader"></div>
+      <button class="btn" id="start">Ativar leitor de QR code</button>
+      <form class="man" id="man"><input id="code" placeholder="Ou digite o código do passe" autocomplete="off" autocapitalize="characters"><button class="btn">Verificar</button></form>
+      <p id="st"></p>
+      <button class="btn big" id="prendaBtn">Sem QR code? Sorteie uma prenda</button>
+    </section>
+
+    <section class="stage" id="stage">
+      <div class="beam a"></div><div class="beam b"></div>
+      <div class="view on" id="v-idle"><div class="star">✦</div><div><span class="pill w">AGUARDANDO CONVIDADO</span></div><h2>Que comece a magia</h2><p>O tapete vermelho espera pelo próximo convidado.</p></div>
+      <div class="view" id="v-load"><div class="rings"></div><h2 style="font-size:30px">Verificando passe...</h2></div>
+      <div class="view" id="v-ok"></div>
+      <div class="view" id="v-err"></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="modal"><div class="m">
+  <div id="m1">
+    <h3>Sorteio de prendas</h3>
+    <p class="hint">Sem QR code, sem problema! Sorteie uma prenda levinha, cumpra e entre na festa.</p>
+    <input id="wName" placeholder="Nome do convidado" autocomplete="off">
+    <input id="wChar" placeholder="Personagem da fantasia (opcional)" autocomplete="off">
+    <p id="wErr" class="hint" style="color:var(--bad);min-height:20px;margin:8px 0 0"></p>
+    <button class="btn" id="toSpin">Continuar</button>
+    <button class="btn ghost" data-close>Cancelar</button>
+  </div>
+  <div id="m2" hidden>
+    <h3 id="m2t">Gire e descubra</h3>
+    <div class="slot" id="slot">Qual será a sua prenda?</div>
+    <button class="btn ghost" id="spin">Sortear prenda</button>
+    <div id="after" hidden>
+      <p class="hint" style="margin-top:12px">Quando o convidado cumprir a prenda, libere a entrada.</p>
+      <button class="btn" id="liberar">Prenda cumprida · liberar entrada</button>
+    </div>
+    <button class="btn ghost" data-close>Cancelar</button>
+  </div>
+</div></div>
+
+<script>
+// ===== CONFIGURAÇÃO =====
+// Mesma URL do Web App usada no index.html. Vazio = MODO DEMONSTRAÇÃO.
+const API_URL='https://script.google.com/macros/s/AKfycbzXHgGbnxN2VF_d2S0-QpM7uZlkLIGI6RzbePHeitDVqMrhflb46eK3CS9NcEx4HpV1bw/exec';
+// Mesma chave definida em ADMIN_KEY no Apps Script.
+const ADMIN_KEY='murilomuriloso';
+// ========================
+const PRENDAS=[
+ 'Faça sua pose de vencedor do Oscar na entrada.',
+ 'Dê um discurso de agradecimento de 10 segundos, com emoção.',
+ 'Imite a voz de um personagem de desenho animado.',
+ 'Faça uma pose de super-herói e segure por 5 segundos.',
+ 'Cumprimente três pessoas como se fossem celebridades.',
+ 'Diga seu filme favorito usando apenas mímica.',
+ 'Dê um abraço de amizade em quem estiver ao seu lado.',
+ 'Cante o refrão de uma música de filme (pode ser baixinho!).',
+ 'Faça uma entrada triunfal no tapete vermelho.',
+ 'Conte uma frase famosa de filme com muito drama.',
+ 'Faça uma selfie divertida com a equipe da recepção.',
+ 'Elogie a fantasia de alguém da fila.',
+ 'Dance 10 segundos como se as câmeras estivessem ligadas.',
+ 'Faça a sua melhor cara de vilão de cinema.',
+ 'Apresente-se como se fosse o personagem da sua fantasia.',
+ 'Dê um high-five em quem está na recepção.'
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function jsonp(params){return new Promise((res,rej)=>{const cb='cb_'+Math.random().toString(36).slice(2),s=document.createElement('script'),t=setTimeout(()=>end(new Error('O servidor não respondeu. Verifique a internet.')),15000);function end(e,d){clearTimeout(t);delete window[cb];s.remove();e?rej(e):res(d)}window[cb]=d=>end(null,d);s.onerror=()=>end(new Error('Falha ao acessar o Apps Script.'));s.src=API_URL+'?'+new URLSearchParams({...params,key:ADMIN_KEY,callback:cb});document.body.appendChild(s)})}
+const demo={get:()=>JSON.parse(localStorage.getItem('iape-demo')||'{}'),set:d=>localStorage.setItem('iape-demo',JSON.stringify(d))};
+async function api(p){
+  if(API_URL)return jsonp(p);
+  const db=demo.get();
+  if(p.action==='checkin'){const t=db[p.token];if(!t)return{ok:false,message:'Código não encontrado. Confira o passe ou use o sorteio de prendas.'};if(t.used)return{ok:false,message:'Este passe já foi utilizado.'};t.used=true;demo.set(db);return{ok:true,name:t.nome,character:t.personagem,universe:t.universo,turma:t.turma}}
+  if(p.action==='walkin'){db.__w=(db.__w||0)+1;demo.set(db);return{ok:true}}
+  const v=Object.entries(db).filter(([k])=>k[0]!=='_').map(([,x])=>x);return{ok:true,total:v.length,inside:v.filter(x=>x.used).length,walkins:db.__w||0};
+}
+
+// ===== efeitos =====
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,conf=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(x=W/2,y=H/2.4,n=160){const col=['#f4c76b','#ffe29a','#fff3d6','#c1202f','#b8862b'];for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*11+4;conf.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-7,w:Math.random()*9+4,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%5],l:1})}}
+(function loop(){cx.clearRect(0,0,W,H);conf=conf.filter(p=>p.y<H+30&&p.l>0);conf.forEach(p=>{p.vy+=.3;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.0045;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});requestAnimationFrame(loop)})();
+let ac;function tone(seq,type='sine'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();seq.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+t+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+.05)})}catch(e){}}
+const sOk=()=>tone([[523,0,.25],[659,.12,.25],[784,.24,.25],[1047,.36,.6]]),sBad=()=>tone([[180,0,.3],[140,.18,.45]],'sawtooth'),sWin=()=>tone([[392,0,.15],[523,.12,.15],[659,.24,.5]]);
+
+// ===== palco =====
+let idleTimer;
+function view(id){$$('.view').forEach(v=>v.classList.remove('on'));const el=$('#'+id);el.classList.add('on');el.style.animation='none';void el.offsetWidth;el.style.animation=''}
+function scheduleIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>view('v-idle'),9000)}
+const greet=[(n,c,u)=>`O tapete vermelho se abre para ${c}${u?`, direto de ${u}`:''}!`,(n,c,u)=>`${c}${u?` de ${u}`:''} chegou e a plateia vai à loucura!`,(n,c,u)=>`Luzes, câmera e ${c}! A noite agora está completa.`,(n,c,u)=>`Que fantasia incrível, ${n}! ${c} é indicado(a) a melhor entrada da noite.`];
+function showOk(d){
+  const first=(d.name||'').split(' ')[0],ch=d.character||'um personagem misterioso';
+  $('#v-ok').innerHTML=`<svg class="svgc" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51"/><path d="M36 62l16 16 32-34"/></svg><div style="margin-top:8px"><span class="pill g">ENTRADA LIBERADA</span></div><h2>Bem-vinda(o), ${esc(first)}!</h2><p>${esc(greet[Math.floor(Math.random()*greet.length)](first,ch,d.universe))}</p><div class="who"><b>${esc(ch)}</b><span>${esc(d.name)}${d.universe?' · '+esc(d.universe):''}${d.turma?' · '+esc(d.turma):''}</span></div>`;
+  view('v-ok');sOk();setTimeout(()=>burst(),500);scheduleIdle();stats()}
+function showErr(msg){
+  $('#v-err').innerHTML=`<svg class="svgc x" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51"/><path d="M42 42l36 36M78 42L42 78"/></svg><div style="margin-top:8px"><span class="pill r">ACESSO NÃO LIBERADO</span></div><h2 style="color:#ffb3c0">Este passe não entrou</h2><p>${esc(msg)}</p><p style="font-size:15px;color:#bfae8d">Use o sorteio de prendas para liberar a entrada.</p>`;
+  view('v-err');sBad();scheduleIdle()}
+
+let busy=false,lastTok='',lastAt=0;
+async function check(tok){
+  tok=(tok||'').trim();if(!tok||busy)return;
+  if(tok===lastTok&&Date.now()-lastAt<5000)return;
+  busy=true;lastTok=tok;lastAt=Date.now();clearTimeout(idleTimer);view('v-load');
+  try{const [r]=await Promise.all([api({action:'checkin',token:tok}),sleep(1400)]);
+    if(!r.ok)showErr(r.message||'Código inválido ou já utilizado.');else{showOk(r);$('#code').value=''}
+  }catch(e){showErr(e.message)}
+  finally{setTimeout(()=>busy=false,1200)}
+}
+
+// ===== leitor =====
+let scanner=null;
+$('#start').onclick=async()=>{
+  if(!window.Html5Qrcode){$('#st').textContent='A biblioteca do leitor não carregou. Verifique a internet.';return}
+  try{if(!scanner)scanner=new Html5Qrcode('reader');
+    await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:240,height:240}},t=>check(t),()=>{});
+    $('#start').textContent='Leitor ativo';$('#start').disabled=true;$('#st').textContent='Câmera ativa. Aponte para o QR code.';
+  }catch(e){$('#st').textContent='Não foi possível abrir a câmera. Libere a permissão no navegador (a página precisa estar em HTTPS) ou digite o código.'}
+};
+$('#man').addEventListener('submit',e=>{e.preventDefault();check($('#code').value)});
+
+// ===== estatísticas =====
+async function stats(){try{const r=await api({action:'stats'});if(r.ok){$('#sIn').textContent=r.inside;$('#sTot').textContent=r.total;$('#sWalk').textContent=r.walkins}}catch(e){}}
+stats();setInterval(stats,20000);
+
+// ===== sorteio de prendas =====
+let prenda='',spinning=false;
+const modal=$('#modal');
+function openModal(){$('#m1').hidden=false;$('#m2').hidden=true;$('#wName').value='';$('#wChar').value='';$('#wErr').textContent='';$('#after').hidden=true;$('#slot').className='slot';$('#slot').textContent='Qual será a sua prenda?';$('#spin').textContent='Sortear prenda';$('#spin').disabled=false;modal.classList.add('on');setTimeout(()=>$('#wName').focus(),100)}
+function closeModal(){if(spinning)return;modal.classList.remove('on')}
+$('#prendaBtn').onclick=openModal;$$('[data-close]').forEach(b=>b.onclick=closeModal);
+$('#toSpin').onclick=()=>{const n=$('#wName').value.trim();if(n.length<2){$('#wErr').textContent='Digite o nome do convidado.';return}$('#m2t').textContent=`${n.split(' ')[0]}, gire e descubra!`;$('#m1').hidden=true;$('#m2').hidden=false};
+$('#spin').onclick=()=>{
+  if(spinning)return;spinning=true;$('#spin').disabled=true;$('#after').hidden=true;const sl=$('#slot');sl.classList.remove('won');
+  const fin=PRENDAS[Math.floor(Math.random()*PRENDAS.length)];let n=0,d=45;const T=26;
+  (function tick(){const last=n===T;prenda=last?fin:PRENDAS[Math.floor(Math.random()*PRENDAS.length)];
+    sl.textContent=prenda;sl.classList.remove('flip');void sl.offsetWidth;sl.classList.add('flip');
+    if(last){sl.classList.add('won');sWin();burst(W/2,H/2,90);spinning=false;$('#spin').disabled=false;$('#spin').textContent='Sortear outra';$('#after').hidden=false;return}
+    n++;d+=n*4;setTimeout(tick,d)})();
+};
+$('#liberar').onclick=async()=>{
+  const btn=$('#liberar');btn.disabled=true;
+  const name=$('#wName').value.trim(),ch=$('#wChar').value.trim();
+  try{const r=await api({action:'walkin',name,character:ch,prenda});
+    if(!r.ok)throw new Error(r.message||'Não foi possível registrar.');
+    modal.classList.remove('on');showOk({name,character:ch||'Convidado especial',universe:''});
+  }catch(e){alert(e.message)}finally{btn.disabled=false}
+};
+</script>
+</body>
+</html>
