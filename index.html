@@ -191,18 +191,16 @@ async function register(d){
 }
 
 // ===== efeitos =====
-const cv=$('#fx'),cx=cv.getContext('2d');let W,H,dust=[],conf=[];
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,dust=[];
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
 for(let i=0;i<30;i++)dust.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,p:Math.random()*6});
-function burst(x=W/2,y=H/3,n=150){const col=['#f4c76b','#ffe29a','#fff3d6','#c1202f','#b8862b'];for(let i=0;i<n;i++){const a=Math.random()*7,s=Math.random()*10+4;conf.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:Math.random()*8+4,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%5],l:1})}}
 (function loop(){cx.clearRect(0,0,W,H);
  dust.forEach(d=>{d.y-=d.v;d.p+=.03;if(d.y<-5){d.y=H+5;d.x=Math.random()*W}cx.globalAlpha=.2+.3*Math.sin(d.p)**2;cx.fillStyle='#f4c76b';cx.beginPath();cx.arc(d.x,d.y,d.r,0,7);cx.fill()});
- conf=conf.filter(p=>p.y<H+30&&p.l>0);conf.forEach(p=>{p.vy+=.28;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.004;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
  requestAnimationFrame(loop)})();
 addEventListener('pointermove',e=>{const s=$('#spot').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
 
 // ===== botão de entrada =====
-$('#go').onclick=()=>{burst(W/2,H*.5,90);$('#hero').classList.add('leave');setTimeout(()=>{$('#hero').hidden=true;$('#formCard').hidden=false;scrollTo({top:0,behavior:'smooth'});$('#nome').focus({preventScroll:true})},650)};
+$('#go').onclick=()=>{$('#hero').classList.add('leave');setTimeout(()=>{$('#hero').hidden=true;$('#formCard').hidden=false;scrollTo({top:0,behavior:'smooth'});$('#nome').focus({preventScroll:true})},650)};
 
 // ===== formulário =====
 let step=1;const f={};
@@ -232,21 +230,20 @@ $('#emit').onclick=async()=>{
     const [r]=await Promise.all([register({nome:f.nome,vinculo:f.vinculo,personagem:f.personagem,universo:f.universo,hp:$('#hp').value}),new Promise(r=>setTimeout(r,2600))]);
     if(!r.ok)throw new Error(r.message||'Não foi possível concluir a inscrição.');
     const t={token:r.token,nome:f.nome,vinculo:f.vinculo,personagem:f.personagem,universo:f.universo,boasvindas:r.boasvindas||'',curiosidade:r.curiosidade||''};
-    localStorage.setItem('iape-ticket',JSON.stringify(t));showTicket(t,true);
+    localStorage.setItem('iape-ticket',JSON.stringify(t));showTicket(t);
   }catch(e){$('#making').style.display='none';$('#formCard').hidden=false;$('#emit').disabled=false;$('#e3').textContent=e.message}
   finally{clearInterval(mt)}
 };
 
 // ===== ingresso de ouro =====
 let cur=null;
-function showTicket(t,fresh){cur=t;$('#hero').hidden=true;$('#making').style.display='none';$('#formCard').hidden=true;
+function showTicket(t){cur=t;$('#hero').hidden=true;$('#making').style.display='none';$('#formCard').hidden=true;
   $('#tNome').textContent=t.nome;$('#tPers').textContent=t.personagem;$('#tUniv').textContent=t.universo;$('#tVinc').textContent=t.vinculo;$('#tCod').textContent=t.token;
   $('#tmsg').textContent=`${t.nome.split(' ')[0]}, o tapete vermelho já está pronto para ${t.personagem}.`;
   if(t.boasvindas||t.curiosidade){$('#aiBox').hidden=false;$('#aiT').textContent=`Uma palavrinha sobre ${t.personagem}`;$('#aiB').textContent=t.boasvindas;$('#aiC').textContent=t.curiosidade?'Você sabia? '+t.curiosidade:''}
   const q=$('#qr');q.innerHTML='';new QRCode(q,{text:t.token,width:210,height:210,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   $('#ticketBox').style.display='block';scrollTo({top:0,behavior:'smooth'});
-  if(navigator.canShare)$('#share').hidden=false;
-  if(fresh)setTimeout(()=>burst(W/2,H*.4,170),700)}
+  if(navigator.canShare)$('#share').hidden=false}
 
 function lines(x,txt,maxW,font,start,min){
   for(let s=start;s>=min;s-=2){x.font=font.replace('{s}',s);if(x.measureText(txt).width<=maxW)return{s,l:[txt]}}
@@ -291,7 +288,7 @@ $('#cal').onclick=()=>{const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IAP
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='golden-night.ics';a.click()};
 $('#again').onclick=()=>{if(!confirm('Iniciar uma nova inscrição? Salve a imagem do passe atual antes.'))return;localStorage.removeItem('iape-ticket');location.reload()};
 
-try{const s=JSON.parse(localStorage.getItem('iape-ticket')||'null');if(s)showTicket(s,false)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('iape-ticket')||'null');if(s)showTicket(s)}catch(e){}
 </script>
 </body>
 </html>
